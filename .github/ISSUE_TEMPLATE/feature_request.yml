@@ -1,0 +1,19 @@
+name: Feature request
+description: A new export format, check or output.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: What you would run and what you would like to see.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
