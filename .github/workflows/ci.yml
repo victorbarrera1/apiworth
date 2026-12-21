@@ -1,9 +1,10 @@
 name: ci
 
+# Runs only when started by hand (Actions tab → ci → Run workflow), on Linux only,
+# so it does not spend the account's Actions minutes on every push. Run the same
+# checks locally before you push: ruff check, ruff format --check and pytest.
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,17 +22,11 @@ jobs:
       - run: ruff format --check src tests scripts
 
   tests:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python: ["3.10", "3.11", "3.12", "3.13"]
-        include:
-          - os: macos-latest
-            python: "3.13"
-          - os: windows-latest
-            python: "3.13"
+        python: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
