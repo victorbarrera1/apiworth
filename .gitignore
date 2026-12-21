@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# never commit real chat exports
+conversations*.json
+shared_conversations.json
+MyActivity.*
+*.zip
+demo-exports/
