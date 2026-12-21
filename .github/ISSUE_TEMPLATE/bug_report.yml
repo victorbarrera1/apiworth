@@ -1,0 +1,38 @@
+name: Bug report
+description: apiworth read an export wrong, crashed, or gave a result that looks off.
+labels: [bug]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: Which export
+      options: [ChatGPT, Claude, Gemini (Takeout), Claude Code, Codex, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: What you ran and what apiworth printed. Remove anything private first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: A minimal sample
+      description: >
+        If the export format looks different from what apiworth expects, paste the JSON keys of
+        one conversation with the text replaced by "x". Never paste a real conversation.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `apiworth --version` and your OS.
